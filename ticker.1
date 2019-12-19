@@ -1,0 +1,32 @@
+.TH ticker 1 "ticker manpage" "ticker 1" "ticker manpage" 
+.SH NAME
+ticker \- Modifies entered stock information based on file/stdin
+.SH SYNOPSIS
+.B ticker
+ticker [FILE]
+.SH DESCRIPTION
+.I ticker
+Edits stock share prices based on user input. Prices can be seeded by a file
+passed at execution. Range .01 - 1000000 for share prices.
+.SH OPTIONS
+.TP
+.B \-[FILE]
+Seeds stock information from file passed as command line argument.
+.B \~./ticker
+ABC 123 Alphabet Yay!
+ABC -1
+GOOG 1000000 Good stock
+VBNZ 123.86
+VBNZ .10
+FAIL -1
+ctrl+D
+Share price would be out of bounds.
+Value of-1.00 to price not accepted for fail
+ABC 122 Alphabet Yay!
+GOOG 1000000 Good stock
+VBNZ 123.76
+
+.SH EXIT STATUS
+Will print any valid entries in provided file and stdin
+.SH AUTHOR
+Student of TDQC
