@@ -8,7 +8,6 @@
 #include <stdio.h>
 
 
-FILE *
-validateFile(char *fileName);
+FILE * validateFile(char *fileName);
 
 #endif
