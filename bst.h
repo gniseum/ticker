@@ -29,74 +29,39 @@ typedef struct bst {
 }bst;
 
 
-
 /** #brief Following are core manipulation of BST functions.*/
-bst *
-bst_Create(void);
+bst * bst_Create(void);
 
+void bst_Add(bst *t, double value, char *tickSymbol, char *name);
 
-void
-bst_Add(bst *t,
-         double value,
-         char *tickSymbol,
-         char *name);
+void bst_print(bst *t);
 
+void bstrecurse_Insert(struct node *n, double value, char *tickSymbol, char *company);
 
-void
-bst_print(bst *t);
+void recurse_search(struct node *n, double value, char *tickSymbol, int *match);
 
-
-void
-bstrecurse_Insert(struct node *n,
-                  double value,
-                  char *tickSymbol,
-                  char *company);
-
-void
-recurse_search(struct node *n,
-                  double value,
-                    char *tickSymbol,
-                    int *match);
-
-int
-bst_search(bst *t,
-                  double value,
-             char *tickSymbol);
+int bst_search(bst *t, double value, char *tickSymbol);
 
 
 /** @brief swapNodes passes a pointer pointing to node.
  * Allows coding for pointer swaping or field value swapping.*/
-void
-swapNodes(node **one, node **two);
-
+void swapNodes(node **one, node **two);
 
 /** @brief */
-void
-correctBSTness(node *root,
-               node **first,
-               node **last,
-               node **prev);
-void
-correctBSTTree(bst *t);
+void correctBSTness(node *root, node **first, node **last, node **prev);
 
+void correctBSTTree(bst *t);
 
 /** @brief compareTick compares stock tick markers.*/
-int
-compareTick(char *node, char *input);
+int compareTick(char *node, char *input);
 
-
-void
-recurse_print(struct node *n);
-
+void recurse_print(struct node *n);
 
 /** @brief Use to call recurse_free to free all nodes and allocated
  * fields.*/
-void
-bst_Disassemble(bst *t);
+void bst_Disassemble(bst *t);
 
-
-void
-recurse_Free(struct node *n);
+void recurse_Free(struct node *n);
 
 
 #endif

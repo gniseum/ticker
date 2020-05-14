@@ -25,11 +25,11 @@
 
 /** @brief Will create an empty bst to later become bst as nodes are added
  * .*/
-bst *
-bst_Create(void)
+bst * bst_Create(void)
 {
 	bst *t = malloc(sizeof(*t));
-	if(!t) {
+	if(!t)
+    {
 		return NULL;
 	}
 
@@ -41,13 +41,10 @@ bst_Create(void)
 /** @brief Will add a node to bst if root exists. Share prices outside of
  * range are not accepted as new nodes. bst_search will take care of
  * modifying share prices of stocks already added.*/
-void
-bst_Add(bst *t,
-         double value,
-         char *tickSymbol,
-         char *company)
+void bst_Add(bst *t, double value, char *tickSymbol, char *company)
 {
-	if(!t) {
+	if(!t)
+    {
 		return;
 	}
 
@@ -91,11 +88,7 @@ bst_Add(bst *t,
 
 
 /** @brief Called by bst_Add to handle adding when root exists.*/
-void
-bstrecurse_Insert(struct node *n,
-                  double value,
-                  char *tickSymbol,
-                  char *company)
+void bstrecurse_Insert(struct node *n, double value, char *tickSymbol, char *company)
 {
 	if(n->data < value)
     {
@@ -137,10 +130,7 @@ bstrecurse_Insert(struct node *n,
 		/** @brief Go to the left child*/
 		if(n->left)
         {
-        	bstrecurse_Insert(n->left,
-                              value,
-                              tickSymbol,
-                              company);
+        	bstrecurse_Insert(n->left, value, tickSymbol, company);
 		}
         else
         {
@@ -171,20 +161,14 @@ bstrecurse_Insert(struct node *n,
 
 
 /** @brief  Handles root wrapper to call recurse_search if root exists.*/
-int
-bst_search(bst *t,
-           double value,
-           char *tickSymbol)
+int bst_search(bst *t, double value, char *tickSymbol)
 {
     int match = -1;
     if(!t)
     {
         return match;
     }
-	recurse_search(t->root,
-                   value,
-                   tickSymbol,
-                   &match);
+	recurse_search(t->root, value, tickSymbol, &match);
     return match;
 }
 
@@ -192,11 +176,7 @@ bst_search(bst *t,
 /** @brief  Looks for a ticker symbol which is the indicator for when a
  * stock already has been added. Will also modify the share price within
  * the bounds allowed.*/
-void
-recurse_search(struct node *n,
-               double value,
-               char *tickSymbol,
-               int *match)
+void recurse_search(struct node *n, double value, char *tickSymbol, int *match)
 {
     if(!n)
     {
@@ -230,8 +210,7 @@ recurse_search(struct node *n,
  * pointer to the node itself. Too many pointers pointing pointedly in that
  * case. The following is easier as its just a shuffle using tmp variables.
  * */
-void
-swapNodes(node **one, node **two)
+void swapNodes(node **one, node **two)
 {
     char tmpSymbol[6] = {0};
     char *tmpCompany = NULL;
@@ -279,11 +258,7 @@ swapNodes(node **one, node **two)
     While attempting to use just the concept "my" version was
     , to me, still similar. Thus me going back and using the code.
 */
-void
-correctBSTness(node *root,
-               node **first,
-               node **last,
-               node **prev)
+void correctBSTness(node *root, node **first, node **last, node **prev)
 {
     if(root)
     {
@@ -311,8 +286,7 @@ correctBSTness(node *root,
     While attempting to use just the concept "my" version was
     , to me, still similar. Thus me going back and using the code.
 */
-void
-correctBSTTree(bst *t)
+void correctBSTTree(bst *t)
 {
     node *first, *last, *prev;
     first = last = prev = NULL;
@@ -326,8 +300,7 @@ correctBSTTree(bst *t)
 
 
 /** @brief Compare function for stock ticks.*/
-int
-compareTick(char *node, char *input)
+int compareTick(char *node, char *input)
 {
     return strncmp(node, input, 6);
 }
@@ -335,8 +308,7 @@ compareTick(char *node, char *input)
 
 /** @brief Wrapper for recursive print function. Calls the correct BST
  * function again because I am paranoid.*/
-void
-bst_print(bst *t)
+void bst_print(bst *t)
 {
     correctBSTTree(t);
 	recurse_print(t->root);
@@ -344,8 +316,7 @@ bst_print(bst *t)
 
 
 /** @brief Recursive print that prints out node information in order.*/
-void
-recurse_print(struct node *n)
+void recurse_print(struct node *n)
 {
 	if(!n) {
 		return;
@@ -370,8 +341,7 @@ recurse_print(struct node *n)
 
 
 /** @brief Wrapper for freeing each node of the bst and root.*/
-void
-bst_Disassemble(bst *t)
+void bst_Disassemble(bst *t)
 {
 	recurse_Free(t->root);
 
@@ -380,8 +350,7 @@ bst_Disassemble(bst *t)
 
 
 /** @brief Goes through freeing company name if allocated and then node.*/
-void
-recurse_Free(struct node *n)
+void recurse_Free(struct node *n)
 {
 	if(!n)
     {
